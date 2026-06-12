@@ -1,6 +1,6 @@
-# Lumina: LLM Observability & Guardrails Platform
+# Guardrail: Distributed Observatory and Telemetry System
 
-Lumina is a fault-tolerant, real-time observability system designed to monitor, evaluate, and safeguard Large Language Models (LLMs) in production. 
+Guardrail is a fault-tolerant, real-time observability system designed to monitor, evaluate, and safeguard Large Language Models (LLMs) in production. 
 
 It acts as a middleware layer between the user and the LLM, providing semantic validation to prevent hallucinations and circuit breakers to ensure system reliability during high latency or failure states.
 
@@ -23,7 +23,7 @@ It acts as a middleware layer between the user and the LLM, providing semantic v
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/YOUR_USERNAME/Lumina.git](https://github.com/YOUR_USERNAME/Lumina.git)
+    git clone [https://github.com/Mihika-Tech/Lumina.git](https://github.com/Mihika-Tech/Lumina.git)
     cd Lumina
     ```
 
