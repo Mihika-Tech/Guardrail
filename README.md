@@ -1,4 +1,4 @@
-# Guardrail: Distributed Observatory and Telemetry System
+# Guardrail: Distributed AI Observability and Telemetry System
 
 Guardrail is a fault-tolerant, real-time observability system designed to monitor, evaluate, and safeguard Large Language Models (LLMs) in production. 
 
