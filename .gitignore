@@ -4,8 +4,8 @@
 .idea/
 
 # --- Python Backend ---
-backend/__pycache__/
-backend/*.pyc
+__pycache__/
+*.pyc
 backend/venv/
 backend/.env
 backend/.pytest_cache/
