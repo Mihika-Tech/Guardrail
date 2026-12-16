@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { Activity, ShieldCheck, AlertTriangle, Server, Play, Terminal } from 'lucide-react';
 
@@ -30,6 +30,12 @@ const Dashboard = () => {
       });
       
       const result = await res.json();
+      if (!res.ok) {
+        // 503 from the backend: the model is down or the circuit breaker is open
+        alert(result.detail ?? "The model is unavailable right now.");
+        setLoading(false);
+        return;
+      }
       setLastResponse(result); // Save the response to show the user
 
       // Add new point to graph
@@ -61,7 +67,7 @@ const Dashboard = () => {
       <div className="flex items-center justify-between mb-8 border-b border-gray-700 pb-4">
         <div className="flex items-center gap-2">
           <Activity className="text-blue-400" />
-          <h1 className="text-2xl font-bold tracking-wider text-blue-400">LUMINA <span className="text-white text-sm opacity-50">OBSERVABILITY</span></h1>
+          <h1 className="text-2xl font-bold tracking-wider text-blue-400">GUARDRAIL <span className="text-white text-sm opacity-50">OBSERVABILITY</span></h1>
         </div>
         <div className="flex gap-4 text-sm">
           <div className="flex items-center gap-2 px-3 py-1 bg-green-900/30 rounded border border-green-800 text-green-400">
