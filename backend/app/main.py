@@ -1,3 +1,5 @@
+import asyncio
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.guardrail import Guardrail
@@ -37,7 +39,8 @@ async def ollama_generator(prompt: str):
         "options": {"num_predict": 200}, # cap the answer length
     }
 
-    async with aiohttp.ClientSession() as session:
+    timeout = aiohttp.ClientTimeout(total=60)
+    async with aiohttp.ClientSession(timeout=timeout) as session:
         try:
             async with session.post(ollama_url, json=payload) as response:
                 if response.status != 200:
@@ -49,6 +52,8 @@ async def ollama_generator(prompt: str):
 
         except aiohttp.ClientConnectorError:
             raise Exception("Could not connect to Ollama. Is it running?")
+        except asyncio.TimeoutError:
+            raise Exception("Ollama took longer than 60 seconds.")
 
 
 # --- ENDPOINTS ---

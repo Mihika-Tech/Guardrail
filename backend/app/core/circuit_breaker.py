@@ -25,9 +25,10 @@ class CircuitBreaker:
 
             try:
                 result = await func(*args, **kwargs)
+                # Any success resets the count, so only *consecutive* failures open the breaker.
+                self.failures = 0
                 if self.state == "HALF-OPEN":
                     self.state = "CLOSED"
-                    self.failures = 0
                 return result
             except Exception as e:
                 self.failures += 1
